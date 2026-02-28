@@ -1,0 +1,85 @@
+# WAN Failover Configuration Example
+# Copy this to /jffs/configs/wan-failover.conf and customize
+
+# ============================================================================
+# Basic Settings
+# ============================================================================
+
+# DNS servers to ping for health checks
+WAN0TARGET=8.8.8.8          # Primary WAN - Google DNS
+WAN1TARGET=8.8.4.4          # Secondary WAN - Google DNS secondary
+PINGCOUNT=3                 # Number of pings per check
+PINGTIMEOUT=1               # Timeout in seconds
+PACKETSIZE=56               # ICMP packet size
+
+# ============================================================================
+# Failover Behavior
+# ============================================================================
+
+WANDISABLEDSLEEPTIMER=10    # Seconds to wait before retrying disabled WAN
+RECURSIVEPINGCHECK=2        # Number of ping failures before failover
+
+# ============================================================================
+# QoS Configuration (optional)
+# ============================================================================
+
+# WAN0 QoS - 100 Mbps connection
+WAN0_QOS_ENABLE=1
+WAN0_QOS_IBW=102400         # Inbound: 100 Mbps in Kbps
+WAN0_QOS_OBW=102400         # Outbound: 100 Mbps in Kbps
+WAN0_QOS_OVERHEAD=24
+WAN0_QOS_ATM=0
+
+# WAN1 QoS - 50 Mbps connection
+WAN1_QOS_ENABLE=1
+WAN1_QOS_IBW=51200
+WAN1_QOS_OBW=51200
+WAN1_QOS_OVERHEAD=24
+WAN1_QOS_ATM=0
+
+# ============================================================================
+# Routing Configuration
+# ============================================================================
+
+# Custom routing table IDs
+WAN0_TABLE=100
+WAN1_TABLE=101
+
+# FWMark values for load balancing
+WAN0MARK=0x80000000
+WAN1MARK=0x90000000
+WAN0MASK=0xf0000000
+WAN1MASK=0xf0000000
+
+# Priority values (higher = checked first by kernel)
+LBRULEPRIORITY=150          # Load balancing rule priority
+FROMWAN0PRIORITY=200        # Return routing from WAN0
+TOWAN0PRIORITY=400          # Forward routing to WAN0
+FROMWAN1PRIORITY=200        # Return routing from WAN1
+TOWAN1PRIORITY=400          # Forward routing to WAN1
+
+# ============================================================================
+# OpenVPN Configuration
+# ============================================================================
+
+OVPNSPLITTUNNEL=1           # 1 = split tunnel, 0 = all traffic through VPN
+OVPNWAN0PRIORITY=100        # Priority for OpenVPN via WAN0
+OVPNWAN1PRIORITY=200        # Priority for OpenVPN via WAN1
+
+# ============================================================================
+# System Configuration
+# ============================================================================
+
+PROCESSPRIORITY=-5          # Process priority (-20 to 19, lower = higher)
+BOOTDELAYTIMER=0            # Seconds to wait before first check after boot
+SENDEMAIL=1                 # Send email notifications
+SKIPEMAILSYSTEMUPTIME=180   # Skip email if system uptime < this (seconds)
+EMAILTIMEOUT=30             # Email operation timeout
+
+# ============================================================================
+# Development Settings
+# ============================================================================
+
+DEVMODE=0                   # Enable debug output (1 = enabled)
+CHECKNVRAM=0                # Check NVRAM access before operations
+RUNMODE=failover            # Operation mode: failover or lb

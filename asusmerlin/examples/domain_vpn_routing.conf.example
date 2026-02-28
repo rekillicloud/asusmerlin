@@ -1,0 +1,51 @@
+# Domain VPN Routing Configuration Example
+# Copy this to /jffs/configs/domain_vpn_routing/domain_vpn_routing.conf
+
+# Format: POLICY_NAME|ENABLED|DOMAINS|INTERFACE|VERBOSELOGGING|PRIVATEIPS|ADDCNAMES
+# - ENABLED: 1 = active, 0 = disabled
+# - DOMAINS: Semicolon-separated list of domains (or empty for ASN policies)
+# - INTERFACE: wan0, wan1, wgc1-3 (WireGuard), ovpncl1-5 (OpenVPN)
+# - VERBOSELOGGING: 1 = detailed logging
+# - PRIVATEIPS: 1 = include private IPs, 0 = filter them out
+# - ADDCNAMES: 1 = follow CNAME records
+
+# ============================================================================
+# Streaming Services
+# ============================================================================
+
+# Route Netflix through WireGuard VPN
+netflix|1||wgc1|1|0|0
+
+# Route Spotify through OpenVPN
+spotify|1||ovpncl1|1|0|0
+
+# Route YouTube Premium through primary WAN (no VPN)
+youtube_premium|1||wan0|0|0|0
+
+# ============================================================================
+# Banking and Security
+# ============================================================================
+
+# All banking traffic through primary secure connection
+banking_sites|1||wan0|1|0|0
+
+# Include: chase.com, bankofamerica.com, citibank.com, capitalone.com, wellsfargo.com
+
+# ============================================================================
+# Privacy/AdBlocking
+# ============================================================================
+
+# Block tracking domains via VPN
+tracking_domains|1||wgc1|1|0|0
+
+# Include: doubleclick.net;googlesyndication.com;analytics.google.com
+
+# ============================================================================
+# ASN-based Policies (empty domain list = use IP ranges)
+# ============================================================================
+
+# Route Google services through specific WAN
+google_asn|1||wan0|1|0|0
+
+# Route Cloudflare traffic directly
+cloudflare_asn|1||wan0|1|0|0

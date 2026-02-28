@@ -1,0 +1,39 @@
+# Global Domain VPN Routing Configuration Example
+# Copy this to /jffs/configs/domain_vpn_routing/global.conf
+
+# ============================================================================
+# Core Settings
+# ============================================================================
+
+CHECKINTERVAL=5             # Minutes between policy queries
+BOOTDELAYTIMER=0            # Seconds to wait after boot before starting
+
+# ============================================================================
+# DNS Configuration
+# ============================================================================
+
+DNS_SERVER=8.8.8.8          # Primary DNS server for queries
+DNS_OVER_TLS_ENABLED=1      # Use DoT when available (requires dig with +tls support)
+DOT_SERVERS="cloudflare-dns.com dns.google"
+
+# ============================================================================
+# AdGuardHome Integration
+# ============================================================================
+
+ENABLE_ADGUARDHOME_LOGGING=1        # Parse AdGuardHome logs for domain discovery
+ADGUARDHOME_LOG_PATH=/tmp/log/adguardhome.json
+CHECKPOINT_FILE=/jffs/configs/domain_vpn_routing/checkpoint.txt
+
+# ============================================================================
+# IP Filtering Options
+# ============================================================================
+
+FILTER_PRIVATE_IPS=0        # Filter RFC1918 addresses by default
+INCLUDE_AAAA_RECORDS=1      # Query IPv6 addresses (AAAA records)
+
+# ============================================================================
+# Notification Settings
+# ============================================================================
+
+NOTIFY_ON_POLICY_CHANGE=0   # Send email when policy IPs change
+EMAIL_RECIPIENT=admin@router.local
